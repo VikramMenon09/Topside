@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-swift build -c release 2>&1 | grep -vE "^\[|^Building|^Compiling|^Build complete" || true
+swift build -c release
 BIN="$(swift build -c release --show-bin-path)/Topside"
 [ -x "$BIN" ] || { echo "Build failed"; exit 1; }
 
